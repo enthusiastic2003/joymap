@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=joymap
+Exec=joymap
+Icon=com.sirjanh.joymap
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

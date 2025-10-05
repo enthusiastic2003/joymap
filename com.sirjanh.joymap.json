@@ -1,0 +1,73 @@
+{
+    "id" : "com.sirjanh.joymap",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "48",
+    "sdk" : "org.gnome.Sdk",
+    "command" : "joymap",
+    "finish-args" : [
+        "--share=network",
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--device=all",
+        "--socket=wayland"
+    ],
+    "cleanup" : [
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gtk-doc",
+        "/share/man",
+        "/share/pkgconfig",
+        "*.la",
+        "*.a"
+    ],
+    "modules" : [
+    	{
+	    "name": "python3-modules",
+	    "buildsystem": "simple",
+	    "build-commands": [],
+	    "modules": [
+		{
+		    "name": "python3-evdev",
+		    "buildsystem": "simple",
+		    "build-commands": [
+		        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"evdev\" --no-build-isolation"
+		    ],
+		    "sources": [
+		        {
+		            "type": "file",
+		            "url": "https://files.pythonhosted.org/packages/63/fe/a17c106a1f4061ce83f04d14bcedcfb2c38c7793ea56bfb906a6fadae8cb/evdev-1.9.2.tar.gz",
+		            "sha256": "5d3278892ce1f92a74d6bf888cc8525d9f68af85dbe336c95d1c87fb8f423069"
+		        }
+		    ]
+		},
+		{
+		    "name": "python3-python-uinput",
+		    "buildsystem": "simple",
+		    "build-commands": [
+		        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"python-uinput\" --no-build-isolation"
+		    ],
+		    "sources": [
+		        {
+		            "type": "file",
+		            "url": "https://files.pythonhosted.org/packages/1d/58/f0ac92b19b3a9eda6a1d88d48bd17993d8a749600d981715b9be372ded5d/python-uinput-1.0.1.tar.gz",
+		            "sha256": "853697344b64df5537d4ae32ba6fbcf0515d51a9010910f5d5019959038b6eba"
+		        }
+		    ]
+		}
+	    ]
+	},
+        {
+            "name" : "joymap",
+            "builddir" : true,
+            "buildsystem" : "meson",
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "file:///home/sirjanh/MyProjects"
+                }
+            ]
+        }
+    ]
+}

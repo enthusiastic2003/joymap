@@ -1,0 +1,8 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/com.sirjanh.joymap.desktop.in
+data/com.sirjanh.joymap.metainfo.xml.in
+data/com.sirjanh.joymap.gschema.xml
+src/main.py
+src/window.py
+src/window.ui
